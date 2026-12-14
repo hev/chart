@@ -1,7 +1,7 @@
 # `functions/` — the transform-runtime act
 
 Routing is chart's headline; the transform runtime is the second act — "one
-primitive for every per-row job" over clinical notes (CLAUDE.md § Product Frame).
+primitive for every per-row job" over clinical notes.
 Each file is a `Function`: discovery, batching, claim leases, retries, and
 `patch_columns` writeback are the gateway's, not ours.
 

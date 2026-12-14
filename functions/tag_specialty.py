@@ -6,7 +6,7 @@ the clinical events.
 
 Deployed as a `Function` CRD pointing at the worker image that runs this module;
 discovery, batching, claim leases, retries, and `patch_columns` writeback are the
-gateway's, not ours (CLAUDE.md § Product Frame).
+gateway's, not ours.
 """
 
 from __future__ import annotations
