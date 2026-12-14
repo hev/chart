@@ -54,9 +54,8 @@ Two structural bonuses fall out of the composition:
 2. **hev map becomes a Layer design-preview customer.** Its exporter speaks
    `POST /v2/namespaces/{ns}/query` — exactly the Turbopuffer-shaped wire the
    gateway proxies. Pointing the export at
-   `https://aws-us-east-1.hevlayer.com/v2/namespaces/chart-notes/query` is the
-   "turn onto Layer" that `map`'s capsule in `lyr/CLAUDE.md` names as its
-   on-ramp. Paginated full-vector export is traffic the gateway has likely
+   `https://aws-us-east-1.hevlayer.com/v2/namespaces/chart-notes/query` routes the
+   export through Layer. Paginated full-vector export is traffic the gateway has likely
    never taken seriously; whatever breaks is fresh design-preview signal for
    `hev/layer`.
 
@@ -87,7 +86,7 @@ cluster" is the half of the pitch that matters most.
 
 ## Architecture
 
-The deploy split (`lyr/AGENTS.md`) holds: **no Python on the live request
+The deploy split holds: **no Python on the live request
 path.** Atlas is a batch-produced static artifact plus client-side rendering.
 
 ```
@@ -143,7 +142,7 @@ indexed note:
 
 plus a `clusters` block (`cluster_id → label, count, centroid`). Explicitly
 **no note text and no titles** — datasets are never checked in and never shipped
-in bulk (`lyr/AGENTS.md`); hover/click previews fetch the row through the
+in bulk; hover/click previews fetch the row through the
 existing search backend by id, same as every other UI surface. At ~11.4k notes
 the artifact is single-digit MB; at the 167k full corpus, packed binary + gzip
 keeps it in the tens of MB, which is acceptable for an explicitly heavyweight
@@ -236,7 +235,7 @@ The export leg is the strategic payload of this RFC. Details, verified against
 - **No eval claim.** Qrels remain the number (RFC 0076 § eval); the dispersion
   chip is descriptive.
 - **No new gateway or engine code written from here.** Gaps get filed, not
-  patched (chart `CLAUDE.md` contract).
+  patched.
 
 ## Plan
 

@@ -1,8 +1,19 @@
 # Operations: indexing, gates and evidence
 
 The run book for chart's live slice, cost gates and final audit. The public
-overview is [README.md](../README.md); agent instructions are in
-[AGENTS.md](../AGENTS.md).
+overview is [README.md](../README.md).
+
+## Checking changes
+
+Keep the production Worker and local FastAPI backend in sync. Compare the
+requests and responses with Layer's OpenAPI contract. Render the gateway's
+routing and facet results directly. Report missing behavior to Layer.
+
+With the Python client checkout specified by `pyproject.toml` available,
+run `uv sync --extra search --extra test` and `uv run pytest`. Keep credentials
+out of dotenv files and logs. See the [deployment bundle](../deploy/README.md)
+for resource order. Check pipeline state before extending an indexed slice.
+Resuming ingestion can trigger classification on new writes.
 
 ## Local run
 

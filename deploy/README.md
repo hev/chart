@@ -2,7 +2,7 @@
 
 The CR bundle that stands chart up *declaratively*, the equivalent of the
 imperative `uv run python -m indexer` + the runtime gateway client. Both spellings
-round-trip through one CRD/REST schema (CLAUDE.md § Design Bias); this is the YAML
+round-trip through one CRD/REST schema; this is the YAML
 side. It is also, one-to-one, the manifest set RFC 0076 specifies.
 
 | File | Owns | Imperative twin |
